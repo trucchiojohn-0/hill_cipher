@@ -6,7 +6,6 @@ from math import gcd
 class HillCipherModel:
     @staticmethod
     def sanitize_text(text: str) -> str:
-        """Remove acentos e mantém apenas letras de A-Z em maiúsculo."""
         normalized = unicodedata.normalize("NFD", text)
         without_accents = "".join(
             c for c in normalized if unicodedata.category(c) != "Mn"
@@ -15,7 +14,7 @@ class HillCipherModel:
 
     @staticmethod
     def mod_inverse(a: int, m: int = 26) -> int:
-        """Calcula o inverso multiplicativo modular de 'a' em Z_m."""
+
         a = a % m
         for x in range(1, m):
             if (a * x) % m == 1:
@@ -24,7 +23,6 @@ class HillCipherModel:
 
     @classmethod
     def validate_key(cls, key_matrix: list[list[int]]) -> tuple[bool, int]:
-        """Verifica se a matriz-chave é quadrada e invertível em Z_26."""
         K = np.array(key_matrix, dtype=int)
         if K.ndim != 2 or K.shape[0] != K.shape[1]:
             raise ValueError("A matriz-chave deve ser quadrada (ex: 2x2 ou 3x3).")
@@ -36,7 +34,7 @@ class HillCipherModel:
 
     @classmethod
     def matrix_mod_inverse(cls, matrix: np.ndarray, m: int = 26) -> np.ndarray:
-        """Calcula a matriz inversa modular M^(-1) mod m."""
+
         det_raw = int(round(np.linalg.det(matrix)))
         det_mod = det_raw % m
 
@@ -58,7 +56,6 @@ class HillCipherModel:
 
     @classmethod
     def encrypt(cls, plaintext: str, key_matrix: list[list[int]], pad_char: str = "X") -> dict:
-        """Cifra o texto claro usando C = K * P (mod 26) e retorna os passos."""
         valid, det = cls.validate_key(key_matrix)
         if not valid:
             raise ValueError(f"Chave inválida: det(K)={det} não é coprimo com 26.")
@@ -102,11 +99,9 @@ class HillCipherModel:
 
     @classmethod
     def decrypt(cls, ciphertext: str, key_matrix: list[list[int]]) -> dict:
-        """Decifra o texto cifrado usando P = K^(-1) * C (mod 26)."""
         valid, det = cls.validate_key(key_matrix)
         if not valid:
             raise ValueError(f"Chave inválida: det(K)={det} não é coprimo com 26.")
-
         K = np.array(key_matrix, dtype=int) % 26
         K_inv = cls.matrix_mod_inverse(K, 26)
         n = K.shape[0]
@@ -143,15 +138,11 @@ class HillCipherModel:
 
     @classmethod
     def known_plaintext_attack(cls, plaintext_sample: str, ciphertext_sample: str, n: int = 2) -> dict:
-        """
-        Simula um Ataque de Texto Claro Conhecido (KPA) recuperando K = C * P^(-1) mod 26.
-        Utiliza janela deslizante para encontrar n blocos linearmente independentes mod 26.
-        """
         p_clean = cls.sanitize_text(plaintext_sample)
         c_clean = cls.sanitize_text(ciphertext_sample)
 
         if len(p_clean) < n * n or len(c_clean) < n * n:
-            raise ValueError(f"São necessários pelo menos {n * n} caracteres conhecidos para uma chave {n}x{n}.")
+            raise ValueError(f"São necessários {n * n} caracteres conhecidos para uma chave {n}x{n}.")
 
         p_nums = [ord(c) - ord("A") for c in p_clean]
         c_nums = [ord(c) - ord("A") for c in c_clean]

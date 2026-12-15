@@ -12,6 +12,14 @@
   --color-foreground: var(--foreground);
   --font-sans: var(--font-geist-sans);
   --font-mono: var(--font-geist-mono);
+  --color-variant_blue: #0074FF;
+  --color-black-400: #1a1a1a;
+  --color-badge: #0006FF;
+  --color-button: #00B1FF;
+  --color-hover_button: #2990CC;
+  --color-text_decoration: #0095FF;
+  --color-background: #0464B3;
+  --color-text_input: #5EC5FF;
 }
 
 @media (prefers-color-scheme: dark) {

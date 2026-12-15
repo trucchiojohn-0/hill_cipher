@@ -8,7 +8,7 @@ async function request(endpoint, options = {}) {
 
   const data = await response.json();
   if (!response.ok) {
-    throw new Error(data.error || "Erro na comunicação com a API Flask.");
+    throw new Error(data.error || "Erro na comunicação com a API");
   }
   return data;
 }

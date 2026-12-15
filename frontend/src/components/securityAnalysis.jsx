@@ -1,6 +1,6 @@
 const VULNERABILITIES = [
   {
-    title: "1. Vulnerabilidade à Linearidade (Ataque KPA)",
+    title: "Vulnerabilidade à Linearidade (Ataque KPA)",
     badge: "Risco Crítico",
     description:
       "A Cifra de Hill opera inteiramente por multiplicação matricial modular: C ≡ K · P (mod 26). Sem operações não lineares, qualquer par de blocos linearmente independentes revela a chave secreta por inversão algébrica direta.",
@@ -8,7 +8,7 @@ const VULNERABILITIES = [
       "Na criptografia moderna (ex: AES), camadas de substituição não linear (S-Boxes) quebram a relação algébrica entre entrada e saída.",
   },
   {
-    title: "2. Ausência de Efeito Avalanche",
+    title: "Ausência de Efeito Avalanche",
     badge: "Difusão Limitada",
     description:
       "Alterar um único caractere do texto claro modifica apenas os caracteres pertencentes ao mesmo bloco de tamanho n, mantendo os demais blocos intactos. Além disso, blocos idênticos sempre geram saídas idênticas (equivalente ao modo ECB inseguro).",
@@ -16,7 +16,7 @@ const VULNERABILITIES = [
       "Algoritmos atuais utilizam modos de operação com vetor de inicialização (como GCM ou CBC) para garantir que textos iguais gerem cifras distintas.",
   },
   {
-    title: "3. Espaço de Chaves Restrito em ℤ₂₆",
+    title: "Espaço de Chaves Restrito em ℤ₂₆",
     badge: "Restrição Algébrica",
     description:
       "Nem toda matriz quadrada pode ser usada como chave: somente matrizes cujo determinante seja coprimo com 26 (mdc(det(K), 26) = 1) possuem inversa modular para decifragem.",
@@ -28,11 +28,11 @@ const VULNERABILITIES = [
 export default function SecurityAnalysis() {
   return (
     <div className="space-y-4">
-      <div className="bg-slate-900 border border-slate-800 rounded-xl p-5">
+      <div className="bg-variant_blue border border-slate-800 rounded-xl p-5">
         <h3 className="text-lg font-semibold text-white">
           Por que a Cifra de Hill não é segura hoje, mas é essencial no ensino?
         </h3>
-        <p className="text-sm text-slate-400 mt-1.5 leading-relaxed">
+        <p className="text-sm text-slate-200 mt-1.5 leading-relaxed">
           Proposta por Lester S. Hill em 1929, foi o primeiro sistema
           polialfabético prático baseado em álgebra linear, introduzindo o
           conceito fundamental de <strong className="text-slate-200">difusão em blocos</strong>.
@@ -45,20 +45,20 @@ export default function SecurityAnalysis() {
         {VULNERABILITIES.map((item) => (
           <div
             key={item.title}
-            className="bg-slate-900 border border-slate-800 rounded-xl p-5 flex flex-col justify-between"
+            className="bg-variant_blue border border-slate-400 rounded-xl p-5 flex flex-col justify-between"
           >
             <div>
-              <span className="inline-block text-[11px] font-semibold px-2.5 py-0.5 rounded-full bg-rose-950 text-rose-300 border border-rose-800/60 mb-3">
+              <span className="inline-block text-[11px] font-semibold px-2.5 py-0.5 rounded-full bg-badge text-white border border-rose-800/60 mb-3">
                 {item.badge}
               </span>
               <h4 className="text-base font-semibold text-white mb-2">
                 {item.title}
               </h4>
-              <p className="text-xs text-slate-300 leading-relaxed">
+              <p className="text-xs text-slate-100 leading-relaxed">
                 {item.description}
               </p>
             </div>
-            <div className="mt-4 pt-3 border-t border-slate-800 text-xs text-indigo-300">
+            <div className="mt-4 pt-3 border-t border-slate-800 text-xs text-white">
               <strong>Evolução Moderna:</strong> {item.comparison}
             </div>
           </div>

@@ -60,10 +60,10 @@ export default function MatrixEditor({ matrix, setMatrix }) {
   };
 
   return (
-    <div className="bg-slate-900 border border-slate-800 rounded-xl p-5">
+    <div className="bg-variant_blue border border-slate-800 rounded-xl p-5">
       <div className="flex flex-wrap items-center justify-between gap-2 mb-4">
         <h3 className="text-base font-semibold text-white">
-          Matriz-Chave Secreta (K)
+          Matriz-Chave Secreta
         </h3>
         <div className="flex gap-1.5">
           {[2, 3].map((dim) => (
@@ -73,8 +73,8 @@ export default function MatrixEditor({ matrix, setMatrix }) {
               onClick={() => handleSizeChange(dim)}
               className={`px-3 py-1 text-xs font-medium rounded-lg transition ${
                 size === dim
-                  ? "bg-indigo-600 text-white"
-                  : "bg-slate-800 text-slate-300 hover:bg-slate-700"
+                  ? "bg-background text-white"
+                  : "bg-slate-900 text-slate-300 hover:bg-slate-700"
               }`}
             >
               {dim}×{dim}
@@ -83,9 +83,9 @@ export default function MatrixEditor({ matrix, setMatrix }) {
         </div>
       </div>
 
-      <div className="flex justify-center my-4">
-        <div className="inline-flex items-center gap-2 bg-slate-950 px-4 py-3 rounded-lg border border-slate-800">
-          <span className="text-2xl font-light text-slate-500">[</span>
+      <div className="flex justify-center my-5">
+        <div className="inline-flex items-center gap-5 bg-white px-5 py-7.5 rounded-lg border border-slate-500">
+          <span className="text-9xl font-light text-black-400">[</span>
           <div
             className="grid gap-2"
             style={{ gridTemplateColumns: `repeat(${size}, minmax(0, 1fr))` }}
@@ -97,12 +97,12 @@ export default function MatrixEditor({ matrix, setMatrix }) {
                   type="number"
                   value={val}
                   onChange={(e) => handleCellChange(rIdx, cIdx, e.target.value)}
-                  className="w-14 h-12 text-center font-mono text-lg font-semibold bg-slate-900 border border-slate-700 rounded-md text-indigo-300 focus:outline-none focus:border-indigo-500"
+                  className="w-14 h-12 p-0 text-center font-mono text-lg font-semibold bg-slate-900 border border-slate-700 rounded-md text-white [appearance:textfield] [&::-webkit-outer-spin-button]:appearance-none [&::-webkit-inner-spin-button]:appearance-none"
                 />
               ))
             )}
           </div>
-          <span className="text-2xl font-light text-slate-500">]</span>
+          <span className="text-9xl font-light text-black-400">]</span>
         </div>
       </div>
 
@@ -112,14 +112,14 @@ export default function MatrixEditor({ matrix, setMatrix }) {
           onClick={() => setMatrix(PRESETS[size].valid.map((r) => [...r]))}
           className="text-xs px-2.5 py-1 rounded bg-emerald-950/60 text-emerald-300 border border-emerald-800/60 hover:bg-emerald-900/50"
         >
-          Carregar Chave Válida
+        Chave Válida
         </button>
         <button
           type="button"
           onClick={() => setMatrix(PRESETS[size].invalid.map((r) => [...r]))}
           className="text-xs px-2.5 py-1 rounded bg-rose-950/60 text-rose-300 border border-rose-800/60 hover:bg-rose-900/50"
         >
-          Testar Chave Singular (Inválida)
+        Chave Singular (Inválida)
         </button>
       </div>
 
@@ -132,7 +132,7 @@ export default function MatrixEditor({ matrix, setMatrix }) {
           }`}
         >
           <p className="font-semibold">
-            {validation.valid ? "✓ Chave Invertível em ℤ₂₆" : "✕ Chave Não Invertível"}
+            {validation.valid ? "Chave Invertível" : "Chave Não Invertível"}
           </p>
           <p className="mt-1 opacity-90">{validation.message}</p>
         </div>
