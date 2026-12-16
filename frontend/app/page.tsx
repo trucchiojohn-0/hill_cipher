@@ -2,7 +2,7 @@
 
 import { useEffect, useState } from "react";
 import { cypherApi } from "../src/services/cypherApi";
-import CipherPlayground from "../src/components/cypherPlay";
+import CipherPlayground from "../src/components/cipherPlay";
 import KpaAttackLab from "../src/components/attackLab";
 import SecurityAnalysis from "../src/components/securityAnalysis";
 
@@ -20,7 +20,7 @@ const TABS = [
   },
   {
     id: "attack",
-    label: "Laboratório de Ataque",
+    label: "Laboratório de Testes",
     activeClass: "bg-variant_blue text-white font-semibold",
   },
   {

@@ -15,11 +15,12 @@
   --color-variant_blue: #0074FF;
   --color-black-400: #1a1a1a;
   --color-badge: #0006FF;
-  --color-button: #00B1FF;
-  --color-hover_button: #2990CC;
+  --color-blue: #00B1FF;
+  --color-hover_blue: #2990CC;
   --color-text_decoration: #0095FF;
   --color-background: #0464B3;
   --color-text_input: #5EC5FF;
+  --color-background_2: #1B4E85;
 }
 
 @media (prefers-color-scheme: dark) {
@@ -33,4 +34,20 @@ body {
   background: var(--background);
   color: var(--foreground);
   font-family: Arial, Helvetica, sans-serif;
+}
+
+@keyframes fadeSlideUp {
+  0% {
+    opacity: 0;
+    transform: translateY(16px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-card-enter {
+  opacity: 0;
+  animation: fadeSlideUp 0.55s cubic-bezier(0.16, 1, 0.3, 1) forwards;
 }
