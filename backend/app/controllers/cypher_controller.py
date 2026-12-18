@@ -24,7 +24,7 @@ def health_check():
     """Verifica se o microsserviço Python/Flask está ativo."""
     return jsonify({
         "status": "online",
-        "service": "Hill Cipher Mathematical Engine (Flask)",
+        "service": "Servidor do projeto da Cifra de Hill",
         "version": "1.0.0"
     }), 200
 
