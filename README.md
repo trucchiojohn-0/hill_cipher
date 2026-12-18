@@ -64,7 +64,7 @@ python run.py
 ```
 O servidor da API ficará ativo localmente (por padrão em `http://127.0.0.1:5000`). **Mantenha este terminal aberto.**
 
-O usuário também pode chegar o **status** do servidor Flask por meio da rota `http://127.0.0.1:5000/api/v1/cipher/health`
+O usuário também pode chegar o **status** do servidor Flask por meio da rota: `http://127.0.0.1:5000/api/v1/cipher/health`
 
 ### Passo 2: Configurar e iniciar o Frontend
 
