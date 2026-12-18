@@ -160,10 +160,7 @@ export default function MatrixEditor({ matrix, setMatrix }) {
         </div>
       </div>
 
-      <div className="mb-5">
-        <p className="text-[11px] font-medium text-center text-slate-400 mb-2">
-          Testar exemplos prontos:
-        </p>
+      <div className="mb-3">
         <div className="flex flex-wrap justify-center gap-2">
           <button
             type="button"
@@ -171,16 +168,6 @@ export default function MatrixEditor({ matrix, setMatrix }) {
             className="inline-flex items-center gap-1.5 text-xs font-semibold px-3 py-1.5 rounded-lg bg-emerald-500/15 text-emerald-300 border border-emerald-500/40 hover:bg-emerald-500/25 hover:border-emerald-400/60 active:scale-95 transition-all cursor-pointer"
           >
             Exemplo Válido
-          </button>
-
-          <button
-            type="button"
-            onClick={() =>
-              setMatrix(PRESETS[size].extraValid.map((r) => [...r]))
-            }
-            className="inline-flex items-center gap-1.5 text-xs font-semibold px-3 py-1.5 rounded-lg bg-[#0074FF]/20 text-[#5EC5FF] border border-[#0095FF]/40 hover:bg-[#0074FF]/30 hover:border-[#00B1FF]/60 active:scale-95 transition-all cursor-pointer"
-          >
-            Alternar Válida
           </button>
 
           <button
@@ -238,7 +225,7 @@ export default function MatrixEditor({ matrix, setMatrix }) {
               <p className="text-xs mt-1 leading-relaxed opacity-95">
                 {validation.valid
                   ? "A matriz possui uma 'chave reversa' no alfabeto de 26 letras, garantindo que a mensagem cifrada possa ser destrancada depois."
-                  : "Atenção: essa combinação tranca a mensagem, mas não existe conta matemática capaz de revertê-la. Escolha outra matriz para não perder o texto."}
+                  : "Atenção: essa combinação tranca a mensagem, mas não existe conta matemática capaz de revertê-la."}
               </p>
             </div>
           </div>

@@ -4,75 +4,75 @@ const APPLICATIONS = [
   {
     id: "blocks",
     category: "aplicacao",
-    title: "Criptografia em Blocos",
-    subtitle: "O conceito por trás do AES e TLS",
+    title: "Cifrando em Grupos",
+    subtitle: "O conceito por trás da segurança atual",
     description:
-      "Antes de Hill, as cifras trocavam uma letra por vez. Ele provou que agrupar dados em blocos e processá-los juntos esconde muito melhor o padrão original — exatamente como os protocolos que protegem senhas e cartões hoje fazem.",
+      "Em vez de trocar uma letra por vez, a Cifra de Hill junta as letras em grupos de 2 ou 3 e embaralha tudo de uma só vez. É essa mesma ideia que protege senhas e dados bancários na internet hoje.",
     modernContext:
-      "O padrão mundial atual (AES) divide seus arquivos em blocos de 128 bits e aplica transformações matriciais inspiradas nessa mesma lógica.",
+      "O padrão usado atualmente (chamado AES) faz algo parecido, mas divide seus arquivos em blocos muito maiores e usa contas bem mais complexas.",
   },
   {
     id: "diffusion",
     category: "aplicacao",
-    title: "O Princípio da Difusão",
-    subtitle: "Misturando pistas para confundir invasores",
+    title: "Mistura de Pistas",
+    subtitle: "O princípio da difusão",
     description:
-      "Na cibersegurança, 'difusão' significa espalhar a influência de uma única informação por várias partes do texto cifrado. A multiplicação de matrizes faz com que cada letra do resultado dependa de várias letras originais ao mesmo tempo.",
+      "Quando você cifra uma palavra aqui no app, cada letra do resultado final depende de várias letras originais ao mesmo tempo. Isso ajuda a esconder quais letras aparecem mais vezes no texto.",
     modernContext:
-      "Claude Shannon (pai da teoria da informação) formalizou a difusão como um dos dois pilares obrigatórios de qualquer sistema seguro.",
+      "Na segurança digital, chamamos isso de 'difusão': espalhar a informação para que ninguém consiga adivinhar o texto olhando apenas para letras soltas.",
   },
   {
     id: "pentest",
     category: "aplicacao",
-    title: "Laboratório de Criptoanálise",
-    subtitle: "Treinamento contra ataques matemáticos",
+    title: "Treino de Segurança",
+    subtitle: "Aprendendo a achar falhas",
     description:
-      "Na segurança ofensiva e acadêmica, estudar como quebrar a Cifra de Hill ensina analistas a identificarem falhas de linearidade em softwares mal projetados ou protocolos proprietários inseguros.",
+      "Estudar como quebrar a Cifra de Hill no laboratório ao lado ajuda a entender, na prática, por que alguns sistemas antigos ou mal feitos conseguem ser invadidos usando apenas matemática.",
     modernContext:
-      "Muitos desafios de Capture The Flag (CTF) e auditorias de sistemas legados cobram exatamente a exploração de cifras lineares.",
+      "Muitos testes e competições de cibersegurança usam cifras simples como esta para treinar especialistas a reconhecerem pontos fracos em códigos reais.",
   },
 ];
 
-const VULNERABILITIES = [
+const vulnerabilities = [
   {
     id: "kpa",
     category: "vulnerabilidade",
     title: "Fácil de Quebrar com Pistas",
     subtitle: "Ataque de Texto Claro Conhecido (KPA)",
     description:
-      "Por usar apenas contas lineares diretas, se um invasor souber um pequeno trecho da mensagem original (como um cabeçalho padrão 'OLA' ou 'DATA') e o texto cifrado correspondente, ele calcula a matriz-chave inteira em milissegundos.",
+      "Como o cálculo é direto, se alguém souber apenas um pequeno pedaço do texto original e o resultado cifrado correspondente (como no laboratório ao lado), consegue descobrir a matriz-chave secreta em segundos.",
     modernContext:
-      "Algoritmos modernos inserem camadas não lineares (S-Boxes) que quebram essa proporção matemática, tornando a engenharia reversa inviável.",
+      "Os sistemas modernos adicionam passos que embaralham a lógica matemática, impedindo que alguém descubra a senha mesmo sabendo parte da mensagem.",
   },
   {
     id: "avalanche",
     category: "vulnerabilidade",
     title: "Sem 'Efeito Dominó'",
-    subtitle: "Ausência de Efeito Avalanche",
+    subtitle: "Mudanças ficam isoladas",
     description:
-      "Em uma proteção forte, alterar uma única letra muda o arquivo cifrado inteiro. Na Cifra de Hill, alterar uma letra afeta apenas o pequeno bloco onde ela está — o resto da mensagem continua intacto, expondo alterações pontuais.",
+      "Se você mudar apenas uma letra da mensagem original, só aquele pequeno grupo de 2 ou 3 letras muda no resultado cifrado. O resto do texto continua exatamente igual.",
     modernContext:
-      "Cifras atuais encadeiam os blocos entre si (modos CBC ou GCM), fazendo com que qualquer mudança inicial transforme todo o restante.",
+      "Hoje, os algoritmos ligam um bloco ao outro: se você alterar uma única letra no começo, o texto cifrado inteiro muda completamente.",
   },
   {
     id: "keys",
     category: "vulnerabilidade",
-    title: "Poucas Chaves Válidas",
-    subtitle: "Restrição Algébrica no Alfabeto",
+    title: "Nem Toda Chave Funciona",
+    subtitle: "Exigência da matriz inversa",
     description:
-      "Não basta inventar qualquer tabela de números como senha. Se a matriz escolhida não tiver uma 'inversa' compatível com as 26 letras do alfabeto, a mensagem é trancada, mas se torna impossível de decifrar depois.",
+      "Você não pode escolher qualquer conjunto de números para a senha. Se a matriz não tiver uma 'inversa' válida para as 26 letras do alfabeto, a mensagem é embaralhada, mas ninguém consegue desfazê-la depois.",
     modernContext:
-      "Sistemas atuais operam em matemática binária (bits), onde qualquer sequência aleatória de 256 bits funciona perfeitamente como chave.",
+      "A criptografia moderna trabalha com bits (zeros e uns), permitindo que qualquer combinação aleatória de números vire uma senha válida e segura.",
   },
   {
     id: "patterns",
     category: "vulnerabilidade",
-    title: "Padrões Repetidos Visíveis",
-    subtitle: "Determinismo (Sem Aleatoriedade)",
+    title: "Padrões Repetidos",
+    subtitle: "Mesma entrada, mesma saída",
     description:
-      "Se a mesma palavra aparecer duas vezes no texto alinhada aos blocos, ela gerará exatamente o mesmo código cifrado. Um analista consegue mapear repetições e deduzir o contexto da conversa sem nem saber a senha.",
+      "Se a mesma palavra aparecer duas vezes no texto na mesma posição do bloco, ela vai gerar exatamente o mesmo código cifrado. Isso dá pistas para quem está tentando espiar a conversa.",
     modernContext:
-      "Hoje usamos um código aleatório único a cada envio (Nonce/IV), garantindo que enviar 'SIM' duas vezes gere resultados completamente diferentes.",
+      "Na internet atual, adicionamos um número aleatório diferente a cada envio. Assim, mandar a mesma mensagem duas vezes gera códigos totalmente diferentes.",
   },
 ];
 
@@ -84,13 +84,13 @@ export default function SecurityAnalysis() {
     setExpandedId(expandedId === id ? null : id);
   };
 
-  const renderCard = (item, index) => {
+  const renderCard = (item, i) => {
     const isExpanded = expandedId === item.id;
 
     return (
       <div
         key={item.id}
-        style={{ animationDelay: `${index * 100}ms` }}
+        style={{ animationDelay: `${i * 100}ms` }}
         className="animate-card-enter bg-gradient-to-b from-[#213852] to-[#1F2833] border border-[#1B4E85]/80 rounded-2xl p-5 flex flex-col justify-between transition-transform duration-300 hover:-translate-y-1"
       >
         <div>
@@ -113,7 +113,7 @@ export default function SecurityAnalysis() {
           >
             <span>
               {item.category === "aplicacao"
-                ? "Conexão com a segurança atual"
+                ? "Como isso é usado hoje?"
                 : "Como resolvemos isso hoje?"}
             </span>
           </button>
@@ -152,30 +152,10 @@ export default function SecurityAnalysis() {
                 Da Teoria Matemática à Proteção de Dados Reais
               </h3>
               <p className="text-sm text-slate-200 mt-2 leading-relaxed">
-                Criada em 1929 por Lester S. Hill, esta cifra foi o primeiro passo prático para proteger informações usando{" "}
-                <strong className="text-[#5EC5FF] font-semibold">álgebra linear</strong>. Entender como ela funciona — e por que ela falha — revela exatamente como os sistemas de segurança modernos protegem nossas conexões hoje.
+                Criada em 1929 por Lester S. Hill, esta cifra mostrou como proteger mensagens usando{" "}
+                <strong className="text-[#5EC5FF] font-semibold">matrizes</strong>. Ver como ela funciona — e como é fácil de quebrar no laboratório ao lado — ajuda a entender por que a segurança moderna precisa ir além da matemática básica.
               </p>
             </div>
-          </div>
-
-          <div className="flex flex-wrap gap-1.5 bg-[#1a1a1a]/70 p-1.5 rounded-xl border border-[#292E33] shrink-0 self-start md:self-center">
-            {[
-              { key: "todos", label: "Visão Geral" },
-              { key: "aplicacao", label: "Aplicabilidade" },
-              { key: "vulnerabilidade", label: "Vulnerabilidades" },
-            ].map((tab) => (
-              <button
-                key={tab.key}
-                onClick={() => setActiveTab(tab.key)}
-                className={`px-3 py-1.5 rounded-lg text-xs font-semibold transition-all duration-200 cursor-pointer ${
-                  activeTab === tab.key
-                    ? "bg-[#0074FF] text-white shadow-md shadow-[#0074FF]/30"
-                    : "text-slate-300 hover:text-white hover:bg-[#292E33]"
-                }`}
-              >
-                {tab.label}
-              </button>
-            ))}
           </div>
         </div>
       </div>
@@ -188,8 +168,8 @@ export default function SecurityAnalysis() {
             </h4>
           </div>
 
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-5">
-            {APPLICATIONS.map((item, index) => renderCard(item, index))}
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-5 items-start">
+            {APPLICATIONS.map((item, i) => renderCard(item, i))}
           </div>
         </section>
       )}
@@ -206,8 +186,8 @@ export default function SecurityAnalysis() {
             </h4>
           </div>
 
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-5">
-            {VULNERABILITIES.map((item, index) => renderCard(item, index + 2))}
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-5 items-start">
+            {vulnerabilities.map((item, i) => renderCard(item, i + 2))}
           </div>
         </section>
       )}

@@ -16,17 +16,17 @@ const TABS = [
   {
     id: "playground",
     label: "Demonstração da Cifra de Hill",
-    activeClass: "bg-variant_blue text-white",
+    activeClass: "bg-[#0074FF] text-white",
   },
   {
     id: "attack",
     label: "Laboratório de Testes",
-    activeClass: "bg-variant_blue text-white font-semibold",
+    activeClass: "bg-[#0074FF] text-white font-semibold",
   },
   {
     id: "theory",
     label: "Vulnerabilidades na Cibersegurança",
-    activeClass: "bg-variant_blue text-white",
+    activeClass: "bg-[#0074FF] text-white",
   },
 ];
 
@@ -44,8 +44,8 @@ export default function HomePage() {
   };
 
   return (
-    <div className="min-h-screen bg-black-400 text-slate-100 flex flex-col">
-      <header className="border-b border-slate-800 bg-variant_blue backdrop-blur">
+    <div className="min-h-screen bg-[#1a1a1a] text-slate-100 flex flex-col">
+      <header className="border-b border-slate-800 bg-[#0074FF] backdrop-blur">
         <div className="max-w-6xl mx-auto px-4 py-4 flex flex-wrap items-center justify-between gap-4">
           <div>
             <h1 className="text-xl font-bold text-white">

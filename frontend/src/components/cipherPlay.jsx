@@ -236,7 +236,7 @@ export default function CipherPlayground({ onSendToAttackLab }) {
             {mode === "decrypt" && result.inverse_key_matrix && (
               <div className="bg-[#1a1a1a]/75 p-4 rounded-xl border border-[#1B4E85]/70">
                 <p className="text-xs font-semibold text-[#5EC5FF] mb-3">
-                  Matriz Inversa Modular Calculada
+                  Matriz Inversa Modular Calculada:
                 </p>
                 <div className="inline-flex items-center gap-3 px-4 py-2.5 bg-[#1F2833] rounded-lg border border-[#292E33]">
                   <div className="w-2 self-stretch border-l-2 border-t-2 border-b-2 border-[#00B1FF] rounded-l-sm" />
@@ -259,7 +259,7 @@ export default function CipherPlayground({ onSendToAttackLab }) {
             <div>
               <div className="flex items-center gap-2.5 mb-3.5">
                 <h4 className="text-sm font-bold text-white">
-                  Decomposição Algébrica por Blocos (mod 26)
+                  Decomposição Algébrica da Matriz:
                 </h4>
               </div>
 
